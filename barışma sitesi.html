@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sana Bir Sorum Var...</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background-color: #fdeded;
+            /* YENİ: Google'dan eklediğimiz şirin font */
+            font-family: 'Pacifico', cursive;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        .container {
+            text-align: center;
+            background-color: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+            z-index: 10; /* Butonların arkasında kalmaması için */
+        }
+
+        h1 {
+            color: #e91e63;
+            font-size: 2.5rem; /* Yazı tipine daha uygun bir boyut */
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            margin-top: 30px;
+            /* DÜZELTME: position: relative; kaldırıldı. Bu, butonun tüm sayfayı referans almasını sağlar. */
+        }
+
+        button {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            color: white;
+            transition: all 0.3s ease;
+            font-family: sans-serif; /* Buton yazıları daha okunaklı olsun diye */
+        }
+
+        #evetBtn {
+            background-color: #4CAF50;
+        }
+
+        #hayirBtn {
+            background-color: #f44336;
+        }
+        
+        /* Kaçan buton artık tüm sayfayı referans alacak */
+        .kacan {
+            position: absolute;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1 id="soru">Beni affeder misin? 🥺</h1>
+        <div class="buttons">
+            <button id="evetBtn">Affettim! ❤️</button>
+            <button id="hayirBtn">Hayır! Git Başımdan</button>
+            </div>
+    </div>
+
+    <script>
+        const evetBtn = document.getElementById('evetBtn');
+        const hayirBtn = document.getElementById('hayirBtn');
+        const soruBasligi = document.getElementById('soru');
+        const container = document.querySelector('.container');
+
+        let hayirTiklamaSayisi = 0;
+        const maxTiklama = 6;
+
+        const iknaSorulari = [
+            "Ama emin misin?",
+            "N'olur bir şans daha...",
+            "Kalbimi kırıyorsun ama...",
+            "Bak çok pişmanım...",
+            "Lütfeeeen son bir kez düşün!",
+            "HADİİ AMA KIRMA BENİ..."
+        ];
+
+        evetBtn.addEventListener('click', () => {
+            container.innerHTML = '<h1>İşte bu be! Biliyordum! 🥰🎉</h1>';
+        });
+
+        const hareketEttir = () => {
+            hayirBtn.classList.add('kacan');
+            hayirTiklamaSayisi++;
+            
+            if (hayirTiklamaSayisi <= maxTiklama) {
+                soruBasligi.innerText = iknaSorulari[hayirTiklamaSayisi - 1];
+
+                const maxWidth = window.innerWidth - hayirBtn.clientWidth;
+                const maxHeight = window.innerHeight - hayirBtn.clientHeight;
+
+                const newX = Math.random() * maxWidth;
+                const newY = Math.random() * maxHeight;
+
+                hayirBtn.style.left = newX + 'px';
+                hayirBtn.style.top = newY + 'px';
+
+                if (hayirTiklamaSayisi === maxTiklama) {
+                    hayirBtn.style.display = 'none';
+                    soruBasligi.innerText = "Pes ettim... Mecburen affedeceksin :)";
+                    evetBtn.style.transform = 'scale(1.5)';
+                }
+            }
+        };
+
+        hayirBtn.addEventListener('mouseover', hareketEttir);
+        hayirBtn.addEventListener('click', hareketEttir);
+    </script>
+
+</body>
+</html>
